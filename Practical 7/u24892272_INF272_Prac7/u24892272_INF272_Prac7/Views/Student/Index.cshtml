@@ -1,0 +1,56 @@
+﻿@model IEnumerable<u24892272_INF272_Prac7.Models.Student>
+
+@{
+	ViewData["Title"] = "INF 272 Practical 7";
+}
+
+<div class="mb-3">
+	<a asp-action="CreateStudent" class="btn btn-primary">Insert New Student</a>
+</div>
+
+<div class="table-responsive">
+	<table class="table table-hover">
+		<thead class="table-dark">
+			<tr>
+				<th>Student ID</th>
+				<th>Name</th>
+				<th>Surname</th>
+				<th>Email</th>
+				<th>Date of Birth</th>
+				<th>Average Grade</th>
+				<th>Actions</th>
+			</tr>
+		</thead>
+		<tbody>
+			@foreach (var student in Model)
+			{
+				<tr>
+					<td>@student.Student_Id</td>
+					<td>@student.Name</td>
+					<td>@student.Surname</td>
+					<td>@student.Email</td>
+					<td>@student.DateOfBirth</td>
+
+					<td>
+						@if (student.Grade.HasValue)
+						{
+							@student.Grade
+						}
+						else
+						{
+							<span>Not Graded</span>
+						}
+					</td>
+
+					<td>
+						<a asp-action="UpdateGrade" asp-route-id="@student.Student_Id" class="btn btn-warning">Update Grade</a>
+					</td>
+				</tr>
+			}
+		</tbody>
+	</table>
+</div>
+
+<div class="mt-3">
+	<p>Overall Class Average: @ViewBag.ClassAverage</p>
+</div>

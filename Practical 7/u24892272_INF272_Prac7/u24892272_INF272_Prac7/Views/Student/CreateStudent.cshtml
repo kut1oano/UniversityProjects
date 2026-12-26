@@ -1,0 +1,61 @@
+﻿@model u24892272_INF272_Prac7.Models.Student
+
+@{
+    ViewData["Title"] = "Insert New Student";
+}
+
+<div class="container mt-4">
+    <h2>Insert New Student</h2>
+    <hr />
+
+    <div class="row">
+        <div class="col-md-8 max-width-form">
+            <!-- Form automatically posts to the [HttpPost] Create action -->
+            <form asp-action="CreateStudent" method="post">
+
+                <!-- Name -->
+                <div class="form-group mb-3">
+                    <label asp-for="Name" class="control-label mb-1">Name</label>
+                    <input asp-for="Name" class="form-control" required />
+                    <span asp-validation-for="Name" class="text-danger" id="nameError"></span>
+                </div>
+
+                <!-- Surname -->
+                <div class="form-group mb-3">
+                    <label asp-for="Surname" class="control-label mb-1">Surname</label>
+                    <input asp-for="Surname" class="form-control" required />
+                    <span asp-validation-for="Surname" class="text-danger" id="surnameError"></span>
+                </div>
+
+                <!-- Email -->
+                <div class="form-group mb-3">
+                    <label asp-for="Email" class="control-label mb-1">Email</label>
+                    <input asp-for="Email" type="email" class="form-control" required />
+                    <span asp-validation-for="Email" class="text-danger" id="emailError"></span>
+                </div>
+
+                <!-- Date Of Birth -->
+                <div class="form-group mb-4">
+                    <label asp-for="DateOfBirth" class="control-label mb-1">Date Of Birth</label>
+                    <!-- type="date" ensures a date picker appears and formats to yyyy/mm/dd -->
+                    <input asp-for="DateOfBirth" type="date" class="form-control" required />
+                    <span asp-validation-for="DateOfBirth" class="text-danger" id="dobError"></span>
+                </div>
+
+                <!-- Submit & Cancel Buttons -->
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                    <!-- The cancel button routes back to the Index page -->
+                    <a asp-action="Index" class="btn btn-danger">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Enable Client-Side JavaScript Validation -->
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

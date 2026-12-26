@@ -1,0 +1,188 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid #ccc; /* Lighter border to match the image closer */
+            border-collapse: collapse;
+            padding: 8px 12px;
+        }
+
+        th {
+            background-color: black; /* Dark header */
+            color: white; /* White text */
+        }
+
+        button {
+            margin: 10px 0;
+            padding: 5px 10px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column; /* Fixed: Stack elements vertically */
+            margin-bottom: 25px;
+            width: 200px; /* Prevent inputs from stretching across the whole screen */
+        }
+
+            .form-group input {
+                padding: 4px;
+                margin-top: 4px;
+            }
+
+        Responsive design
+        @@media (max-width: 600px) {
+            body {
+                background-color: lightblue;
+            }
+
+            table {
+                width: 100%;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Customer Management</h1>
+
+    @* Customer name input box *@
+    <div class="form-group">
+        <label for="cusName">Customer Name</label>
+        <input id="cusName" type="text" placeholder="Enter customer name" required />
+    </div>
+
+    @* Contact number input box *@
+    <div class="form-group">
+        <label for="cusNum">Contact Number</label> <input id="cusNum" type="text" placeholder="Enter contact number" required />
+    </div>
+
+    @* Add custemr button *@
+    <div>
+        <button type="button" id="btnAddCustomer">Add Customer</button>
+    </div>
+
+    <br />
+
+    <table id="customerTable">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        </tbody>
+    </table>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            // 4. Load and Display Data on page load
+            loadTable();
+
+            // 3. Add Customer Data
+            $("#btnAddCustomer").click(function () {
+                var name = $("#cusName").val().trim();
+                var contact = $("#cusNum").val().trim();
+
+                // Validate that both Name and Contact fields are not empty.
+                if (name === "" || contact === "") {
+                    alert("Please ensure both Name and Contact fields are filled out."); // Alerts displaying properly
+                    return;
+                }
+
+                var customers = getCustomers();
+
+                // Assign an auto-generated ID to each record.
+                var newId = 1;
+                if (customers.length > 0) {
+                    // Find the highest existing ID and add 1
+                    newId = Math.max.apply(Math, customers.map(function(c) { return c.id; })) + 1;
+                }
+
+                var newCustomer = { id: newId, name: name, contact: contact };
+                customers.push(newCustomer);
+
+                // Save the data into LocalStorage.
+                saveCustomers(customers);
+
+                // Display the new record in the table.
+                appendRow(newCustomer);
+
+                // 6. Clear Input Fields automatically.
+                $("#cusName").val("");
+                $("#cusNum").val("");
+            });
+
+            // 5. Delete Customer Records
+            // Using event delegation since delete buttons are added dynamically
+            $("#customerTable tbody").on("click", ".btn-delete", function () {
+
+                // Display a confirmation message[cite: 56].
+                if (confirm("Are you sure you want to delete this customer?")) {
+                    var row = $(this).closest("tr");
+                    var id = parseInt(row.find("td:first").text());
+
+                    var customers = getCustomers();
+
+                    // Remove the selected record from LocalStorage.
+                    customers = customers.filter(function(c) { return c.id !== id; });
+                    saveCustomers(customers);
+
+                    // Update the table immediately.
+                    row.remove();
+                }
+            });
+
+            // --- Helper Functions ---
+
+            function getCustomers() {
+                // Retrieve all customer records from LocalStorage.
+                var data = localStorage.getItem("customers");
+                return data ? JSON.parse(data) : [];
+            }
+
+            function saveCustomers(customers) {
+                localStorage.setItem("customers", JSON.stringify(customers));
+            }
+
+            function loadTable() {
+                var customers = getCustomers();
+                var tbody = $("#customerTable tbody");
+                tbody.empty();
+
+                // Display them inside the table automatically.
+                customers.forEach(function (customer) {
+                    appendRow(customer);
+                });
+            }
+
+            function appendRow(customer) {
+                // Add a Delete button in the Actions column for each row 
+                var row = "<tr>" +
+                    "<td>" + customer.id + "</td>" +
+                    "<td>" + customer.name + "</td>" +
+                    "<td>" + customer.contact + "</td>" +
+                    "<td><button class='btn-delete'>Delete</button></td>" +
+                    "</tr>";
+                $("#customerTable tbody").append(row);
+            }
+        });
+    </script>
+</body>
+</html>

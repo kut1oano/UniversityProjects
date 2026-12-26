@@ -1,0 +1,158 @@
+﻿@model u24892272_HW02.Models.ListingsViewModel
+
+@{
+    ViewData["Title"] = "Food Listings";
+}
+
+<h2 class="mb-4">Surplus Listings</h2>
+
+@* I'm wrapping my filters in a GET form so when the user clicks "Search"", 
+   the program sends the dropdown values to my Index action *@
+<form method="get" asp-action="Index" class="mb-5 bg-light p-4 rounded shadow-sm">
+    <div class="row g-3 align-items-end">
+
+        @* Category dropdown *@
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Category</label>
+            <select name="categoryId" id="categoryDropdown" class="form-select">
+                <option value="">-- All Categories --</option>
+                @foreach (var category in Model.Categories)
+                {
+                    //I'm checking if this category was the one the user selected so it stays selected after page load
+                    if (Model.SelectedCategoryId == category.CategoryId)
+                    {
+                        <option value="@category.CategoryId" selected>@category.CategoryName</option>
+                    }
+                    else
+                    {
+                        <option value="@category.CategoryId">@category.CategoryName</option>
+                    }
+                }
+            </select>
+        </div>
+
+        @* Item type dropdown *@
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Item Type</label>
+            @* My jQuery script will populate this based on the category chosen *@
+            <select name="itemTypeId" id="itemTypeDropdown" class="form-select">
+                <option value="">-- Select Category First --</option>
+                @* I will use jQuery to fill this *@
+            </select>
+        </div>
+
+        @* Suburb dropdown *@
+        <div class="col-md-3">
+            <label class="form-label fw-bold">Suburb</label>
+            <select name="suburbId" class="form-select">
+                <option value="">-- All Suburbs --</option>
+                @foreach (var suburb in Model.Suburbs)
+                {
+                    if (Model.SelectedSuburbId == suburb.SuburbId)
+                    {
+                        <option value="@suburb.SuburbId" selected>@suburb.SuburbName</option>
+                    }
+                    else
+                    {
+                        <option value="@suburb.SuburbId">@suburb.SuburbName</option>
+                    }
+                }
+            </select>
+        </div>
+
+        @* Search and Clear buttons *@
+        <div class="col-md-3">
+            <button type="submit" class="btn btn-primary w-100 mb-2">Search</button>
+            @* The clear button will just route back to the Index action, clearing out the parameters *@
+            <a asp-action="Index" class="btn btn-outline-secondary w-100">Clear</a>
+        </div>
+    </div>
+</form>
+
+@* Displaying the food items *@
+<div class="row row-cols-1 row-cols-md-2 g-4">
+    @if (!Model.FoodItems.Any())
+    {
+        <div class="col-12 text-center text-muted">
+            <h4>No items found matching your filters.</h4>
+        </div>
+    }
+
+    @foreach (var item in Model.FoodItems)
+    {
+        <div class="col">
+            <div class="card h-100 shadow-sm">
+                @* Here I am using my Base64 string to render the image directly in the HTML *@
+                <img src="@item.ImageString" class="card-img-top" alt="Item Image" style="height: 200px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/800x400?text=No+Image'" />
+
+                <div class="card-body">
+                    <h5 class="card-title fw-bold">@item.ItemName</h5>
+                    <h6 class="text-muted mb-3">@item.Suburb.SuburbName | Best before: @item.BestBeforeDate.ToString("dd/MM/yy")</h6>
+
+                    <p class="card-text mb-1"><strong>Qty:</strong> @item.Quantity</p>
+                    <p class="card-text mb-1"><strong>Storage:</strong> @item.Storage</p>
+                    <p class="card-text mb-3"><strong>Notes:</strong> @item.ItemNotes</p>
+
+                    @* Displaying who posted the item using entity framework lazy loading to fetch the user's name *@
+                    <p class="text-muted small mb-0">Posted by: @item.PostedByUser.FullName</p>
+                </div>
+
+                <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center">
+                    @if (item.ItemStatus == "Available")
+                    {
+                        <span class="badge bg-success px-3 py-2">Available</span>
+                        @* I am routing this to the Claim form so it passes the food item's ID *@
+                        <a asp-controller="FoodItem" asp-action="Claim" asp-route-id="@item.FoodItemId" class="btn btn-warning fw-bold px-4">Claim</a>
+                    } else {
+                        <span class="badge bg-secondary px-3 py-2">Claimed</span>
+                    }
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+
+            //I'm injecting all my database ItemTypes directly into a javascript array
+            var itemTypesList = [
+                @foreach (var type in Model.AllItemTypes)
+                {
+                        @:{ id: @type.ItemTypeId, catId: @type.CategoryId, name: "@type.TypeName" },
+                }
+            ];
+
+            $('#categoryDropdown').change(function () {
+                var catId = $(this).val();
+                var typeDrop = $('#itemTypeDropdown');
+
+                typeDrop.empty();
+                typeDrop.append('<option value="">-- All Item Types --</option>');
+
+                if (catId) {
+                    //I am looping through the local array
+                    $.each(itemTypesList, function (index, item) {
+                        if (item.catId == catId) {
+                            typeDrop.append('<option value="' + item.id + '">' + item.name + '</option>');
+                        }
+                    });
+
+                    //If an item type was already selected (from a previous search), re-select it
+                    var selectedType = '@Model.SelectedItemTypeId';
+                    if(selectedType) {
+                        typeDrop.val(selectedType);
+                    }
+                } else {
+                    typeDrop.empty();
+                    typeDrop.append('<option value="">-- Select Category First --</option>');
+                }
+            });
+
+            if ($('#categoryDropdown').val()) {
+                $('#categoryDropdown').trigger('change');
+            }
+        });
+    </script>
+}

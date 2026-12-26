@@ -1,0 +1,31 @@
+﻿@{
+	ViewData["Title"] = "Summary";
+}
+
+<h2>Book Summary</h2>
+
+<p>
+	<a asp-controller="Book" asp-action="Index" class="btn btn-primary">
+		All Books
+	</a>
+
+	<a asp-controller="Book" asp-action="Fantasy" class="btn btn-success">
+		Fantasy Books
+	</a>
+
+	<a asp-controller="Book" asp-action="Rating" class="btn btn-info">
+		Order by Rating (Highest to Lowest)
+	</a>
+
+	<a asp-controller="Book" asp-action="Summary" class="btn btn-danger">
+		Summary
+	</a>
+</p>
+
+<div>
+	<p>
+		<strong>Total Books: </strong>@ViewBag.TotalBooks <br />
+		<strong>Highest Rating: </strong>@ViewBag.HighestRating
+	</p>
+</div>
+

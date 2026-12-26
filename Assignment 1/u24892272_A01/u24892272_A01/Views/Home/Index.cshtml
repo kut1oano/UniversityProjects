@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+@* Basic welcome page just like the sample output *@
+
+<div class="container-fluid text-center mt-5">
+
+    <h1 class="display-4">Welcome to the Campus Event Management System</h1>
+    <p class="lead">Manage all your campus events easily</p>
+
+    <div class="mt-4">
+
+        <a asp-controller="Event" asp-action="Index" class="btn btn-primary btn-lg mx-2">
+            View Events
+        </a>
+
+        <a asp-controller="Event" asp-action="Create" class="btn btn-success btn-lg mx-2">
+            Add New Event
+        </a>
+
+    </div>
+</div>

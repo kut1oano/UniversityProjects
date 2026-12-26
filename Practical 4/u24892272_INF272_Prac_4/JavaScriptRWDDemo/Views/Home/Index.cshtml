@@ -1,0 +1,105 @@
+﻿@{
+    ViewBag.Title = "JavaScript & RWD Demo";
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 5px;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        button {
+            margin: 5px 0;
+        }
+
+        /* Responsive design */
+        @@media (max-width: 600px) {
+            body {
+                background-color: lightblue;
+            }
+
+            table {
+                width: 100%;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>JavaScript & RWD Demo</h1>
+
+    <h2>Math Example</h2>
+    <p id="mathOutput"></p>
+
+    <h2>Array & Loop Example</h2>
+    <ul id="fruitList"></ul>
+
+    <h2>If Statement Example</h2>
+    <input type="number" id="ageInput" placeholder="Enter your age" />
+    <button onclick="checkAge()">Check Age</button>
+    <p id="ageOutput"></p>
+
+    <h2>Dynamic Table</h2>
+    <table id="myTable">
+        <tr><th>Name</th><th>Age</th></tr>
+    </table>
+    <button onclick="addRow()">Add Row</button>
+    <button onclick="hideTable()">Hide Table</button>
+    <button onclick="showTable()">Show Table</button>
+
+    <script>
+        // --- Math Example ---
+        document.getElementById('mathOutput').innerText =
+            "Random: " + Math.floor(Math.random()*100) + ", Rounded: " + Math.round(4.6);
+
+        // --- Array Example ---
+        let fruits = ["Apple", "Banana", "Mango"];
+        let list = document.getElementById('fruitList');
+        for (let i=0; i<fruits.length; i++){
+            let li = document.createElement('li');
+            li.innerText = fruits[i];
+            list.appendChild(li);
+        }
+
+        // --- If Statement ---
+        function checkAge(){
+            let age = parseInt(document.getElementById('ageInput').value);
+            let msg = (age >= 18) ? "Adult" : (age > 0 ? "Minor" : "Invalid");
+            document.getElementById('ageOutput').innerText = msg;
+        }
+
+        // --- Table ---
+        function addRow(){
+            let table = document.getElementById("myTable");
+            let row = table.insertRow();
+            row.insertCell(0).innerText = "John";
+            row.insertCell(1).innerText = Math.floor(Math.random()*50)+20;
+        }
+
+        function hideTable(){
+            document.getElementById("myTable").style.display="none";
+        }
+        function showTable() {
+            document.getElementById("myTable").style.display = "table";
+        }
+    </script>
+
+</body>
+</html>

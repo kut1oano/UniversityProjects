@@ -1,0 +1,63 @@
+﻿@model IEnumerable<u24892272_HW02.Models.FoodItem>
+
+@{
+    ViewData["Title"] = "FoodBridge Home";
+}
+
+<div class="container mt-5">
+    <div class="row align-items-center">
+
+        @* Meals shared stats *@
+        <div class="col-md-5 mb-4">
+            <div class="card shadow-sm border-warning">
+                <div class="card-body text-center">
+                    <h2 class="text-warning fw-bold">Meals Shared</h2>
+                    @* This is to dynamically count how many items are in the claimed list *@
+                    <h1 class="display-1 fw-bold text-dark">@Model.Count()</h1>
+                    <hr />
+
+                    @* Scrollable list for claimed items *@
+                    <div style="max-height: 250px; overflow-y: auto;" class="text-start px-3">
+                        <ul class="list-unstyled mt-3">
+                            @if (!Model.Any())
+                            {
+                                <li class="text-muted text-center">No meals shared yet. Claim an item to start!</li>
+                            }
+                            else
+                            {
+                                @foreach (var item in Model)
+                                {
+                                    <li class="mb-2 pb-2 border-bottom">
+                                        <strong>@item.ItemName</strong> claimed by
+                                        @* Lazy loading automatically fetches the ClaimedByUser data here *@
+                                        <span class="text-success">@item.ClaimedByUser?.FullName</span>
+                                    </li>
+                                }
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        @* Title section *@
+        <div class="col-md-7 text-center text-md-start px-md-5">
+            @* Placeholder image I got from Gemini  *@
+            <img src="/images/photo-1593113598332-cd288d649433.png"
+                 alt="Hero Image" class="img-fluid rounded shadow mb-4" style="max-height: 300px; object-fit: cover; width: 100%;" />
+
+            <h1 class="display-4 fw-bold mb-3">Rescue food,<br />feed community.</h1>
+            <h3 class="text-muted mb-3">What we do?</h3>
+            <p class="lead mb-4">
+                With a focus on moving surplus food to the people who need it,
+                FoodBridge makes it easy to rescue food and feed the community.
+            </p>
+
+            @* This button takes the user to the Listings page *@
+            <a asp-controller="FoodItem" asp-action="Index" class="btn btn-warning btn-lg fw-bold px-5 rounded-pill shadow-sm">
+                View Listings
+            </a>
+        </div>
+
+    </div>
+</div>

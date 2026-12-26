@@ -1,0 +1,99 @@
+﻿@model IEnumerable<u24892272_A01.Models.Event>
+
+@{
+    ViewData["Title"] = "Event List";
+}
+
+<div class="container mt-4">
+
+    <div class="row mb-3">
+        <div class="col-12">
+            <h2>Event List</h2>
+
+            <a asp-action="Create" class="btn btn-primary">Add Event</a>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover align-middle" id="eventTable">
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Type</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                @* I'm using a foreach loop to go through the example data list we passed from the controller. *@
+                @foreach (var item in Model)
+                {
+                    @* I'm giving each row an ID based on the EventId to make editing and deleting specific rows with jQuery much easier later. *@
+                    <tr id="row-@item.EventId">
+
+                        @* Outputting the properties of each event into the table data cells. *@
+                        <td class="event-title">@item.EventTitle</td>
+                        <td class="event-type">@item.EventType</td>
+                        <td class="event-location">@item.EventLocation</td>
+
+                        <td class="event-date">@item.EventDate.ToString("yyyy/MM/dd")</td>
+
+                        <td>
+                            <a href="#" class="btn btn-warning btn-sm edit-btn" data-id="@item.EventId">Edit</a>
+
+                            <a href="#" class="btn btn-danger btn-sm delete-btn" data-id="@item.EventId">Delete</a>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+        </table>
+    </div>
+
+    @section Scripts {
+        <script>
+            // ----- DELETE -----
+            $(document).ready(function () {
+
+                // I attatched a click listener to the table itself, targeting any button with the 'delete-btn' class.
+                $("#eventTable").on("click", ".delete-btn", function (e) {
+
+                    // 1. Stop the button from trying to navigate to a new page.
+                    e.preventDefault();
+
+                    // 2. Trigger the localhost confirmation pop-up exactly as requested.
+                    if (confirm("Are you sure you want to delete this event?")) {
+
+                        // 3. Grab the EventId from the 'data-id' attribute we set up earlier in our HTML.
+                        // 'this' refers to the specific Delete button the user clicks.
+                        var eventId = $(this).data("id");
+
+                        // 4. Grab the entire table row (<tr>) so we can delete it from the screen later.
+                        var rowToDelete = $("#row-" + eventId);
+
+                        // 5. Use jQuery $.post to send the ID to our Controller in the background.
+                        $.post("/Event/Delete", { id: eventId }, function (response) {
+
+                            // 6. Check the JSON response we sent back from the controller
+                            if (response.success) {
+
+                                // 7. Fade out the row for a nice visual effect, then remove it completely from the HTML table without reloading the page.
+                                // (just a lil something because I didn't want my web app to be basic)
+                                rowToDelete.fadeOut(500, function() {
+                                    $(this).remove();
+                                });
+
+                            } else {
+                                alert("Something went wrong trying to delete this event.");
+                            }
+                        });
+                    }
+                });
+
+            });
+        </script>
+    }
+</div>

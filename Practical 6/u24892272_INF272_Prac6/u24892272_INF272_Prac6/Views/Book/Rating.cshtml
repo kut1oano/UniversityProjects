@@ -1,0 +1,44 @@
+﻿@model List<u24892272_INF272_Prac6.Models.Book>
+
+@{
+	ViewData["Title"] = "Books";
+}
+
+<h2>Books Ordered by Rating</h2>
+
+<p>
+	<a asp-controller="Book" asp-action="Index" class="btn btn-primary">
+		All Books
+	</a>
+
+	<a asp-controller="Book" asp-action="Fantasy" class="btn btn-success">
+		Fantasy Books
+	</a>
+
+	<a asp-controller="Book" asp-action="Rating" class="btn btn-info">
+		Order by Rating (Highest to Lowest)
+	</a>
+
+	<a asp-controller="Book" asp-action="Summary" class="btn btn-danger">
+		Summary
+	</a>
+</p>
+
+<table class="table table-bordered w-75">
+	<thead>
+		<tr>
+			<th>Title</th>
+			<th>Rating</th>
+		</tr>
+	</thead>
+
+	<tbody>
+		@foreach (var item in Model)
+		{
+			<tr>
+				<td>@item.Title</td>
+				<td>@item.Rating</td>
+			</tr>
+		}
+	</tbody>
+</table>

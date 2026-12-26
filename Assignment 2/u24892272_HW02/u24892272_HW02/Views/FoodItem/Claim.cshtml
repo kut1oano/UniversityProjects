@@ -1,0 +1,79 @@
+﻿@model u24892272_HW02.Models.ClaimViewModel
+
+@{
+    ViewData["Title"] = "Claim Item";
+}
+
+<div class="container mt-4">
+    <div class="row">
+
+        @* Item details on the left side of the screen *@
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100">
+                @* Using my Base64 string to render the item's image *@
+                <img src="@Model.SelectedItem.ImageString" class="card-img-top" alt="Item Image" style="height: 300px; object-fit: cover;" onerror="this.src='https://via.placeholder.com/800x400?text=No+Image'" />
+                <div class="card-body">
+                    <h3 class="fw-bold">@Model.SelectedItem.Quantity @Model.SelectedItem.ItemName</h3>
+                    <p class="text-muted">@Model.SelectedItem.Suburb.SuburbName | Best before: @Model.SelectedItem.BestBeforeDate.ToString("dd/MM/yyyy")</p>
+
+                    <p><strong>Storage:</strong> @Model.SelectedItem.Storage</p>
+                    <hr />
+                    <p><strong>Item Notes:</strong></p>
+                    <p>@Model.SelectedItem.ItemNotes</p>
+                </div>
+            </div>
+        </div>
+
+        @* The claim form on the right side of the screen *@
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm border-warning h-100">
+                <div class="card-body p-4">
+                    <h4 class="mb-4">Your Details</h4>
+
+                    @* I'm routing this POST form back to my Claim action, passing the item ID *@
+                    <form asp-action="Claim" asp-route-id="@Model.SelectedItem.FoodItemId" method="post">
+
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Full Name</label>
+                            @* I strongly typed this dropdown to bind to my SelectedUserId property *@
+                            <select asp-for="SelectedUserId" class="form-select" id="userDropdown" required>
+                                <option value="">-- Select your name --</option>
+                                @foreach (var user in Model.Users)
+                                {
+                                    @* I'm injecting the phone number directly into the DOM here using data-phone *@
+                                    <option value="@user.UserId" data-phone="@user.PhoneNumber">@user.FullName</option>
+                                }
+                            </select>
+                        </div>
+
+                        @* I added this back in! My jQuery needs this specific ID to display the number *@
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">Phone Number</label>
+                            <input type="text" id="phoneNumberBox" class="form-control bg-light" readonly placeholder="Select a name to view number..." />
+                        </div>
+
+                        <button type="submit" class="btn btn-warning btn-lg w-100 fw-bold shadow-sm">Claim Now!</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $('#userDropdown').change(function () {
+                //I'm using jQuery DOM manipulation to find the selected option and read its data attribute
+                var phone = $(this).find(':selected').data('phone');
+
+                if (phone) {
+                    $('#phoneNumberBox').val(phone);
+                } else {
+                    $('#phoneNumberBox').val('');
+                }
+            });
+        });
+    </script>
+}

@@ -1,0 +1,49 @@
+﻿@model u24892272_INF272_Prac8.Models.Equipment
+
+@{
+    ViewData["Title"] = "Explicit Loading";
+}
+
+<h2 class="mb-4">Explicit Loading Demonstration</h2>
+
+<div class="card mb-4 border-info">
+    <div class="card-header bg-info text-white">
+        <h4 class="mb-0">@Model.EquipmentName</h4>
+    </div>
+    <div class="card-body">
+        <p class="card-text"><strong>Equipment Type:</strong> @Model.EquipmentType</p>
+        <p class="card-text"><strong>Purchase Date:</strong> @Model.PurchaseDate.ToString("yyyy-MM-dd")</p>
+    </div>
+</div>
+
+<h4>Maintenance Records (Loaded Explicitly)</h4>
+<div class="table-responsive">
+    <table class="table table-striped table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Maintenance Date</th>
+                <th>Description</th>
+                <th>Cost</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.MaintenanceRecords != null && Model.MaintenanceRecords.Any())
+            {
+                foreach (var record in Model.MaintenanceRecords)
+                {
+                    <tr>
+                        <td>@record.MaintenanceDate.ToString("yyyy-MM-dd")</td>
+                        <td>@record.Description</td>
+                        <td>R @record.Cost.ToString("0.00")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center">No maintenance records found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

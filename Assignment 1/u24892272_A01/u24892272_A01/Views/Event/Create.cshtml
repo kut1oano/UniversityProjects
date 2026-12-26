@@ -1,0 +1,94 @@
+﻿@model u24892272_A01.Models.Event
+
+@{
+    ViewData["Title"] = "Create Event";
+}
+
+<div class="container mt-4" style="max-width: 600px;">
+    <h2>Create Event</h2>
+
+    <form asp-action="Create" method="post" id="createEventForm">
+
+        <div class="mb-3">
+            <label for="EventTitle" class="form-label">Title</label>
+            <input type="text" class="form-control" id="EventTitle" name="EventTitle" placeholder="Enter event title">
+            <span class="text-danger" id="titleError"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="EventType" class="form-label">Type</label>
+            <select class="form-select" id="EventType" name="EventType">
+                <option value="">-- Select Event Type --</option>
+                <option value="Workshop">Workshop</option>
+                <option value="Sport">Sport</option>
+                <option value="Cultural">Cultural</option>
+                <option value="Other">Other</option>
+            </select>
+            <span class="text-danger" id="typeError"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="EventLocation" class="form-label">Location</label>
+            <input type="text" class="form-control" id="EventLocation" name="EventLocation" placeholder="Enter location">
+            <span class="text-danger" id="locationError"></span>
+        </div>
+
+        <div class="mb-3">
+            <label for="EventDate" class="form-label">Date</label>
+            <input type="date" class="form-control" id="EventDate" name="EventDate">
+            <span class="text-danger" id="dateError"></span>
+        </div>
+
+        <button type="submit" class="btn btn-success mt-3">Save</button>
+    </form>
+
+    @section Scripts {
+        <script>
+            // Wrapping my code in $(document).ready() to ensure the HTML form is fully loaded before the script tries to read it.
+            $(document).ready(function () {
+
+                // This grabs the form by its ID and waits for the exact moment the user tries to submit it.
+                $("#createEventForm").submit(function (event) {
+
+                    // We start by assuming the user filled everything out perfectly.
+                    let isValid = true;
+
+                    // Gemini recommended I clear out any old error text from previous failed attempts.
+                    $(".text-danger").text("");
+
+                    // 1. Validate the Title
+                    // .val() gets the text inside the input, and .trim() removes any blank spaces.
+                    if ($("#EventTitle").val().trim() === "") {
+                        // If it's empty, we inject our error message into the specific span I created earlier.
+                        $("#titleError").text("Please enter an event title.");
+                        isValid = false;
+                    }
+
+                    // 2. Validate the Type (Dropdown)
+                    if ($("#EventType").val() === "") {
+                        $("#typeError").text("Please select an event type.");
+                        isValid = false;
+                    }
+
+                    // 3. Validate the Location
+                    if ($("#EventLocation").val().trim() === "") {
+                        $("#locationError").text("Please enter a location.");
+                        isValid = false;
+                    }
+
+                    // 4. Validate the Date
+                    if ($("#EventDate").val() === "") {
+                        $("#dateError").text("Please select a date.");
+                        isValid = false;
+                    }
+
+                    // If any of the checks above failed (isValid became false), we must call event.preventDefault().
+                    // This completely stops the form from posting to the Controller so empty data doesn't get saved to our eventList.
+                    if (isValid === false) {
+                        event.preventDefault();
+                    }
+                });
+            });
+        </script>
+    }
+</div>
