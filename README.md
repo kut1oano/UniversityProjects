@@ -39,7 +39,7 @@ Built an end-to-end event management web application with consistent navigation 
 
 `C#` `ASP.NET Core MVC` `Razor` `Bootstrap` `jQuery` `RWD`
 
-**[View the project](./Assignment%201/u24892272_A01)**
+**[View the project](./Assignment%201%20(CEMS)/u24892272_A01)**
 
 <br>
 
@@ -58,7 +58,7 @@ Engineered a SQL Server-backed ASP.NET Core MVC application to list, filter, and
 
 `C#` `ASP.NET Core MVC` `Entity Framework Core` `LINQ` `SQL Server` `ViewModels` `jQuery`
 
-**[View the project](./Assignment%202/u24892272_HW02)**
+**[View the project](./Assignment%202%20(FoodBridge)/u24892272_HW02)**
 
 <br>
 
