@@ -70,10 +70,10 @@ Engineered a SQL Server-backed ASP.NET Core MVC application to list, filter, and
 | **[Practical 2](./Practical%202/StudyGroupWebsite)** | Multi-page study group site with individual member HTML pages and MVC controllers | HTML/CSS, MVC, Controllers |
 | **[Practical 3](./Practical%203/S1L05_RWD_Lecture_Code)** | Responsive Web Design exercise | HTML, CSS, Bootstrap, RWD |
 | **[Practical 4](./Practical%204/u24892272_INF272_Prac_4)** | JavaScript and Responsive Web Design demo (`JavaScriptRWDDemo`) | JavaScript, RWD, Bootstrap |
-| **[Practical 5](./Practical%205/u24892272_INF272_Prac_5)** | *TODO: add 1-line description* | *TODO: tags* |
-| **[Practical 6](./Practical%206/u24892272_INF272_Prac6)** | *TODO: add 1-line description* | *TODO: tags* |
+| **[Practical 5](./Practical%205/u24892272_INF272_Prac_5)** | Customer Management MVC page using jQuery and browser `localStorage` to validate, add, load, and delete records without refreshing | ASP.NET Core MVC (.NET 8), jQuery, `localStorage`, DOM manipulation, Validation |
+| **[Practical 6](./Practical%206/u24892272_INF272_Prac6)** | In-memory library book collection (`List<Book>`) queried with LINQ to filter by genre, sort by rating, and compute count and max values | C#, LINQ, `List<T>`, `Where()`, `OrderByDescending()`, `Count()`, `Max()` |
 | **[Practical 7](./Practical%207/u24892272_INF272_Prac7)** | Database-backed student repository connected to SQL Server (`Practical_7_Db`) | C#, SQL Server, Repository pattern |
-| **[Practical 8](./Practical%208/u24892272_INF272_Prac8)** | *TODO: add 1-line description (uses SQL Server connection string in `appsettings.json`)* | *TODO: tags* |
+| **[Practical 8](./Practical%208/u24892272_INF272_Prac8)** | Hospital Equipment Maintenance System backed by SQL Server (`EnsureCreated()`), demonstrating LINQ queries plus Eager, Explicit, and Lazy Loading | ASP.NET Core MVC, C#, EF Core, LINQ, SQL Server, EF Core Proxies, Eager/Explicit/Lazy Loading |
 | **[Practical 9](./Practical%209/u24892272_Prac09)** | Asynchronously loads a product table from a JSON endpoint without refreshing, plus `.xlsx` import and export | JSON, jQuery AJAX, EPPlus (Excel) |
 
 > **Running database projects locally:** Update the SQL Server `Data Source` inside `appsettings.json` (or `StudentRepository.cs` for Practical 7) to match your local SQL Express instance, and run the included `.sql` scripts (such as `App_Data/u24892272_HW02_DB.sql` in FoodBridge) before starting the app.
